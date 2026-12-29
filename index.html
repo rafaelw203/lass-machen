@@ -1,0 +1,181 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zum Mitnehmen · Lass machen</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1d2a3c;font:17px/1.6 Futura,"Avenir Next","Century Gothic",system-ui,sans-serif}
+header{background:#0c2e5c;color:#f4f1e6;padding:56px 24px 60px}.b{max-width:720px;margin:0 auto}header p{margin:0 0 28px;max-width:34em}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.05;margin:6px 0 20px}.k{color:#f0bf3e;margin:0}a.d{display:inline-block;background:#f0bf3e;color:#0c2e5c;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:6px}a.d:focus-visible,summary:focus-visible{outline:3px solid #7fa3d1;outline-offset:3px}header small{display:block;margin-top:12px;color:#b9c6d8;font-size:15px}
+main.b{max-width:768px;padding:44px 24px 64px}h2{font-size:27px;line-height:1.25;margin:44px 0 12px}h2:first-child{margin-top:0}section{border-top:1px solid #c5ccd6;padding:18px 0 20px}h3{margin:0 0 4px;font-size:19px}section p{margin:0 0 10px}
+details{margin:6px 0}summary{cursor:pointer;color:#2c5287;overflow-wrap:anywhere;padding:5px 0}pre{background:#fff;border:1px solid #dcdfe4;border-radius:6px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}q{font-weight:600}footer a{color:#2c5287}footer{border-top:1px solid #c5ccd6;padding:24px;font-size:15px}</style></head><body>
+<header><div class="b"><p class="k">Lass machen</p><h1>Zum Mitnehmen</h1><p>Die Dateien zum Buch: zwei Skills und drei Beispiele zum Anfangen. Alles ist einfacher Text. Du kannst ihn hier lesen, bevor du etwas herunterlädst.</p><a class="d" href="Lass-machen-Paket.zip" download>Paket herunterladen</a><small>ZIP-Datei, 12 Textdateien</small></div></header>
+<main class="b"><h2>So richtest du es ein</h2><p>Lade das Paket herunter und entpacke es. Zeig Claude Code danach den Ordner und schreib für die Skills:</p><p><q>Lies dir diese Skills durch, erklär mir, was sie machen, und richte sie ein.</q></p><p>Für ein Beispiel legst du dessen Inhalt in deinen eigenen Ordner, öffnest ihn in Claude Code und schreibst:</p><p><q>Das ist ein Beispiel. Stell mir Fragen, eine nach der anderen, und mach daraus meine eigene Fassung.</q></p>
+<h2>Zwei Skills</h2><section><h3>Auftrag</h3><p>Hilft dir, wenn ein großes Modell länger allein arbeiten soll. Claude fragt dich kurz aus, schreibt den Auftrag und startet erst, wenn du einverstanden bist.</p><details><summary>skills/auftrag/SKILL.md</summary><pre>---
+name: auftrag
+description: Schreibt einen ausführlichen Auftrag für ein großes Modell, das länger allein arbeitet, und startet ihn nach Zustimmung in einem eigenen Chat oder mit einem Agenten. Benutzen, wenn jemand sagt „mach einen Auftrag für Fable“, „das soll Fable übernehmen“, „starte eine große Recherche“ oder „lass das allein durchlaufen“. Nicht für schnelle Fragen und kleine Änderungen, die macht man direkt im Chat.
+---
+
+# Auftrag
+
+Ziel: Das Modell kann lange allein arbeiten und kommt mit dem Richtigen zurück.
+
+## 1. Nachfragen
+
+Lies zuerst, was im Gespräch und im Ordner schon steht. Frag nur, was danach noch fehlt, höchstens vier Fragen, jeweils mit deiner Empfehlung:
+
+- Was soll am Ende da sein, und in welcher Form?
+- Wofür wird es gebraucht, und wer liest oder benutzt es?
+- Welche Unterlagen gibt es schon?
+- Was darf nicht passieren?
+
+## 2. Auftrag schreiben
+
+Speichere ihn als `auftrag_&lt;thema&gt;.md` mit diesen Abschnitten:
+
+1. **Ziel:** ein bis zwei Sätze
+2. **Hintergrund:** wofür und für wen
+3. **Material:** Dateien und Links, und ob sie verändert werden dürfen
+4. **Grenzen:** genau beschreiben, wofür ein Verbot gilt. Knappe Verbote werden sonst zu breit ausgelegt.
+5. **Erlaubt ohne Rückfrage:** zum Beispiel im Netz lesen, Dateien im eigenen Ordner anlegen
+6. **Fertig, wenn:** prüfbare Punkte
+7. **Bericht:** kurz, mit dem Ergebnis zuerst und einer Liste, was ungeprüft ist
+
+Nie erlaubt, außer die Person sagt es ausdrücklich: etwas verschicken, veröffentlichen, kaufen oder löschen.
+
+## 3. Zeigen und Zustimmung abwarten
+
+Zeig den Auftrag. Sag dazu, welches Modell du nehmen würdest und dass ein langer Lauf spürbar auf das Limit geht. Starte erst nach einem klaren Ja.
+
+## 4. Starten
+
+- Wenn du eigene Chats starten kannst: ein Chat je Auftrag, mit eigenem Unterordner. Prüfe, ob das gewünschte Modell eingestellt ist, bevor der Auftrag losgeht.
+- Sonst: ein Agent im Hintergrund.
+- Wenn beides nicht geht: Gib den fertigen Auftrag zum Kopieren aus.
+
+Mehrere Aufträge laufen nur nebeneinander, wenn sie nichts miteinander zu tun haben. Nie zwei an derselben Datei.
+
+## 5. Ergebnis prüfen
+
+Vergleiche es mit „Fertig, wenn“. Prüfe Zahlen und Namen stichprobenartig an der Quelle. Melde zuerst das Ergebnis, dann die größte Überraschung, dann, was offen oder ungeprüft ist.
+</pre></details></section><section><h3>Bestandsaufnahme</h3><p>Geht durch, was sich bei dir angesammelt hat, und sagt dir, was du davon wirklich benutzt. Abgeschaltet wird nichts, ohne dass du zustimmst.</p><details><summary>skills/bestandsaufnahme/SKILL.md</summary><pre>---
+name: bestandsaufnahme
+description: Listet auf, was eingerichtet ist (Skills, Hooks, geplante Aufgaben, Verbindungen, Gedächtnis), schätzt ein, was davon benutzt wird, und schlägt vor, was weg kann. Benutzen bei „mach eine Bestandsaufnahme“, „was läuft hier alles“, „was davon benutze ich“, „räum mein Setup auf“. Schaltet nichts ohne Zustimmung ab.
+---
+
+# Bestandsaufnahme
+
+Ausprobieren ist erwünscht. Hier geht es nur darum, ab und zu nachzusehen, was geblieben ist.
+
+## 1. Auflisten
+
+Sieh nach, ohne etwas zu ändern:
+
+- Skills und Plugins
+- Hooks und andere Automatiken
+- geplante Aufgaben
+- verbundene Programme
+- Regeln und Gedächtnis (Länge, Alter, Widersprüche)
+
+Öffne keine Dateien mit Passwörtern oder Schlüsseln und gib so etwas nie aus.
+
+## 2. Nutzung einschätzen
+
+Such nach Spuren der letzten 30 Tage, etwa Protokolle oder geänderte Dateien. Sag offen, wo du die Nutzung nicht feststellen kannst, statt zu raten.
+
+## 3. Vorschlagen
+
+Eine Tabelle: Was, wofür, zuletzt benutzt, Vorschlag (behalten, abschalten, zusammenlegen, kürzen). Fang mit dem an, was am meisten bringt.
+
+## 4. Nach Zustimmung
+
+Schalte nur ab, was die Person genannt hat. Lösche nichts, sondern leg es in einen Ordner `abgeschaltet` mit Datum und einer kurzen Notiz, wie man es zurückholt.
+</pre></details></section>
+<h2>Drei Beispiele zum Anfangen</h2><p>Die Personen darin sind ausgedacht. Nimm das, was dir am nächsten ist.</p><section><h3>Selbstständig</h3><p>Für jemanden mit Aufträgen, Angeboten und Rechnungen.</p><details><summary>beispiele/selbststaendig/CLAUDE.md</summary><pre># Wie du mit mir arbeitest
+
+Ich bin Mira, selbstständige Innenarchitektin, und arbeite allein.
+
+- Sprich mich mit du an, antworte kurz und auf Deutsch.
+- Gib mir eine Empfehlung und sag, warum.
+- Angebote, Rechnungen und Mails bereitest du nur vor. Abschicken mache ich.
+- Bei Preisen, Fristen und Steuern nennst du die Quelle. Was du nicht sicher weißt, sagst du dazu.
+- Kundendaten bleiben in Kunden/ und kommen in keine Zusammenfassung für andere.
+
+# Wo was liegt
+
+- Eingang/: alles Neue
+- Kunden/: ein Ordner pro Auftrag
+- Angebote-Rechnungen/
+- Aufgaben.md: die einzige Aufgabenliste
+- gedaechtnis/: was du dir merken sollst
+
+@gedaechtnis/MEMORY.md
+</pre></details><details><summary>beispiele/selbststaendig/gedaechtnis/MEMORY.md</summary><pre># Gedächtnis
+
+Eine Zeile pro Erinnerung, Einzelheiten in der jeweiligen Datei.
+
+- [Angebote](angebote.md): wie meine Angebote aufgebaut sind
+</pre></details><details><summary>beispiele/selbststaendig/gedaechtnis/angebote.md</summary><pre># Angebote
+
+Jedes Angebot beginnt mit zwei Sätzen darüber, was die Kundin sich wünscht. Danach kommen Leistungen, Preis und Zeitplan auf höchstens zwei Seiten.
+
+**Warum:** Lange Angebote wurden nicht gelesen, und es kamen Rückfragen zu Dingen, die auf Seite vier standen.
+
+**Anwenden:** bei allen neuen Angeboten, nicht bei Nachträgen.
+</pre></details></section><section><h3>Kreativ</h3><p>Für jemanden, der schreibt, gestaltet oder filmt und seine eigene Stimme behalten will.</p><details><summary>beispiele/kreativ/CLAUDE.md</summary><pre># Wie du mit mir arbeitest
+
+Ich bin Jonas, schreibe Kurzgeschichten und mache kleine Filme.
+
+- Die Ideen kommen von mir. Frag nach, statt sie zu ersetzen.
+- Schreib meine Texte nicht um, wenn ich dich nicht darum bitte. Markier die Stelle und sag, was dich stört.
+- Wenn ich sage, dass etwas noch nicht stimmt, gib mir zwei deutlich verschiedene Richtungen.
+- Lob mich nicht aus Höflichkeit. Sag mir, wo es langweilig wird.
+- Bilder, Musik und Texte von anderen: Weis mich auf ungeklärte Rechte hin.
+
+# Wo was liegt
+
+- Ideen/: ungeordnet, das bleibt so
+- Projekte/: ein Ordner pro Geschichte oder Film
+- Fertig/: nicht mehr ändern
+- gedaechtnis/: was du dir merken sollst
+
+@gedaechtnis/MEMORY.md
+</pre></details><details><summary>beispiele/kreativ/gedaechtnis/MEMORY.md</summary><pre># Gedächtnis
+
+Eine Zeile pro Erinnerung, Einzelheiten in der jeweiligen Datei.
+
+- [Meine Stimme](stimme.md): woran man meine Texte erkennt
+</pre></details><details><summary>beispiele/kreativ/gedaechtnis/stimme.md</summary><pre># Meine Stimme
+
+Ich schreibe in der Gegenwart, nah an einer Figur, mit wenig Adjektiven. Dialoge brechen oft ab.
+
+**Warum:** Geglättete Fassungen klangen wie von jemand anderem.
+
+**Anwenden:** beim Prüfen meiner Texte. Nicht auf Mails und Förderanträge.
+</pre></details></section><section><h3>Privat</h3><p>Für den Haushalt mit Terminen, Verträgen, Kindern und Urlaub.</p><details><summary>beispiele/privat/CLAUDE.md</summary><pre># Wie du mit uns arbeitest
+
+Wir sind Lea und Tom und haben zwei Kinder. Hier organisieren wir den Alltag.
+
+- Antworte kurz. Am Ende steht, was als Nächstes zu tun ist.
+- Verträge kündigst du nie selbst. Du schreibst den Entwurf und nennst die Frist.
+- Bei Gesundheit, Recht und größeren Geldfragen sagst du, wen wir fragen sollten.
+- Namen, Fotos und Schule der Kinder schickst du nirgendwohin.
+
+# Wo was liegt
+
+- Eingang/: Fotos von Briefen und Zetteln
+- Vertraege/: mit Preis und Kündigungsfrist
+- Familie/: Termine, Schule, Urlaub
+- Aufgaben.md: mit Namen dahinter
+- gedaechtnis/: was du dir merken sollst
+
+@gedaechtnis/MEMORY.md
+</pre></details><details><summary>beispiele/privat/gedaechtnis/MEMORY.md</summary><pre># Gedächtnis
+
+Eine Zeile pro Erinnerung, Einzelheiten in der jeweiligen Datei.
+
+- [Urlaub](urlaub.md): was uns beim Planen wichtig ist
+</pre></details><details><summary>beispiele/privat/gedaechtnis/urlaub.md</summary><pre># Urlaub
+
+Höchstens fünf Stunden Anreise, eine Unterkunft mit Küche und kein Umzug zwischendurch.
+
+**Warum:** Rundreisen waren mit den Kindern anstrengend.
+
+**Anwenden:** beim Familienurlaub. Nicht, wenn wir zu zweit wegfahren.
+</pre></details></section></main>
+<footer><div class="b">Rafael Wiethop, Friesenstraße 7, 10965 Berlin, <a href="mailto:rafaelwiethop@icloud.com">rafaelwiethop@icloud.com</a>. Ein unabhängiges Buch, nicht von Anthropic beauftragt oder geprüft.</div></footer></body></html>
