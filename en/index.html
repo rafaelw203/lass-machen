@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>To take with you · Consider It Done</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1d2a3c;font:17px/1.6 Futura,"Avenir Next","Century Gothic",system-ui,sans-serif}
+header{background:#0c2e5c;color:#f4f1e6;padding:56px 24px 60px}.b{max-width:720px;margin:0 auto}header p{margin:0 0 28px;max-width:34em}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.05;margin:6px 0 20px}.k{color:#f0bf3e;margin:0}a.d{display:inline-block;background:#f0bf3e;color:#0c2e5c;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:6px}a.d:focus-visible,summary:focus-visible{outline:3px solid #7fa3d1;outline-offset:3px}header small{display:block;margin-top:12px;color:#b9c6d8;font-size:15px}
+main.b{max-width:768px;padding:44px 24px 64px}h2{font-size:27px;line-height:1.25;margin:44px 0 12px}h2:first-child{margin-top:0}section{border-top:1px solid #c5ccd6;padding:18px 0 20px}h3{margin:0 0 4px;font-size:19px}section p{margin:0 0 10px}
+details{margin:6px 0}summary{cursor:pointer;color:#2c5287;overflow-wrap:anywhere;padding:5px 0}pre{background:#fff;border:1px solid #dcdfe4;border-radius:6px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}q{font-weight:600}footer a,.w a{color:#2c5287}.w h3{margin-top:26px}.w ul{margin:8px 0;padding-left:20px}.w li{margin:8px 0}footer{border-top:1px solid #c5ccd6;padding:24px;font-size:15px}</style></head><body>
+<header><div class="b"><p class="k">Consider It Done</p><h1>To take with you</h1><p>The files for the book: two skills, three examples to start with and a few recommendations. It's all plain text. You can read it here before you download anything.</p><a class="d" href="Consider-It-Done-Files.zip" download>Download the files</a><small>ZIP file, 13 text files</small></div></header>
+<main class="b"><h2>How to set it up</h2><p>Download the package and unzip it. Then show Claude Code the folder and, for the skills, write:</p><p><q>Read through these skills, explain to me what they do, and set them up.</q></p><p>For an example, put its contents into a folder of your own, open that folder in Claude Code and write:</p><p><q>This is an example. Ask me questions, one at a time, and turn it into my own version.</q></p>
+<h2>Two skills</h2><section><h3>Brief</h3><p>Helps you when a big model needs to work on its own for a longer stretch. Claude interviews you briefly, writes the brief and only starts when you agree.</p><details><summary>skills/brief/SKILL.md</summary><pre>---
+name: brief
+description: Writes a detailed brief for a big model that will work on its own for a longer stretch, and starts it after approval in a separate chat or with an agent. Use when someone says “write a brief for Fable,” “let Fable handle this,” “start a big research job” or “let this run on its own.” Not for quick questions and small changes, which are better done right in the chat.
+---
+
+# Brief
+
+Goal: the model can work alone for a long time and comes back with the right thing.
+
+## 1. Ask
+
+First read what&#x27;s already in the conversation and in the folder. Then ask only about what&#x27;s still missing, four questions at most, each with your recommendation:
+
+- What should be there at the end, and in what form?
+- What is it needed for, and who will read or use it?
+- What material already exists?
+- What must not happen?
+
+## 2. Write the brief
+
+Save it as `brief_&lt;topic&gt;.md` with these sections:
+
+1. **Goal:** one or two sentences
+2. **Background:** what it&#x27;s for and who it&#x27;s for
+3. **Material:** files and links, and whether they may be changed
+4. **Limits:** describe exactly what a restriction applies to. Otherwise, short restrictions get interpreted too broadly.
+5. **Allowed without asking:** for example, reading online or creating files in its own folder
+6. **Done when:** points that can be checked
+7. **Report:** short, with the result first and a list of what hasn&#x27;t been checked
+
+Never allowed unless the person explicitly says so: sending, publishing, buying or deleting anything.
+
+## 3. Show it and wait for approval
+
+Show the brief. Say which model you would use, and that a long run takes a noticeable bite out of the limit. Only start after a clear yes.
+
+## 4. Start
+
+- If you can start separate chats: one chat per brief, each with its own subfolder. Check that the right model is selected before the work begins.
+- Otherwise: an agent in the background.
+- If neither is possible: output the finished brief so it can be copied.
+
+Several briefs only run side by side if they have nothing to do with each other. Never two on the same file.
+
+## 5. Check the result
+
+Compare it with “Done when.” Spot-check numbers and names at the source. Report the result first, then the biggest surprise, then what&#x27;s open or unchecked.
+</pre></details></section><section><h3>Take stock</h3><p>Goes through what has piled up in your setup and tells you what you really use. Nothing is switched off without your agreement.</p><details><summary>skills/take-stock/SKILL.md</summary><pre>---
+name: take-stock
+description: Lists what has been set up (skills, hooks, scheduled tasks, connections, memory), estimates which of it is being used, and suggests what can go. Use for “take stock,” “what&#x27;s all running here,” “which of this do I use” or “clean up my setup.” Doesn&#x27;t switch anything off without approval.
+---
+
+# Take stock
+
+Trying things out is welcome. This is only about checking now and then what has stuck around.
+
+## 1. List
+
+Look, without changing anything:
+
+- skills and plugins
+- hooks and other automations
+- scheduled tasks
+- connected programs
+- rules and memory (length, age, contradictions)
+
+Don&#x27;t open any files with passwords or keys, and never output anything like that.
+
+## 2. Estimate use
+
+Look for traces from the last 30 days, such as logs or changed files. Say openly where you can&#x27;t tell whether something is used, instead of guessing.
+
+## 3. Suggest
+
+One table: what it is, what it&#x27;s for, last used, suggestion (keep, switch off, merge, shorten). Start with whatever helps the most.
+
+## 4. After approval
+
+Only switch off what the person has named. Don&#x27;t delete anything. Put it in a folder called `switched-off` with the date and a short note on how to bring it back.
+</pre></details></section>
+<h2>Three examples to start with</h2><p>The people in them are made up. Take whichever is closest to you.</p><section><h3>Self-employed</h3><p>For someone with jobs, proposals and invoices.</p><details><summary>examples/self-employed/CLAUDE.md</summary><pre># How you work with me
+
+I&#x27;m Mira, a self-employed interior designer, and I work alone.
+
+- Keep your answers short.
+- Give me one recommendation and say why.
+- You only prepare proposals, invoices and emails. I do the sending.
+- For prices, deadlines and taxes, name your source. If you&#x27;re not sure of something, say so.
+- Client data stays in Clients/ and doesn&#x27;t go into any summary for other people.
+
+# Where things are
+
+- Inbox/: everything new
+- Clients/: one folder per job
+- Proposals-Invoices/
+- Tasks.md: the only task list
+- memory/: what you should remember
+
+@memory/MEMORY.md
+</pre></details><details><summary>examples/self-employed/memory/MEMORY.md</summary><pre># Memory
+
+One line per memory, details in the file itself.
+
+- [Proposals](proposals.md): how my proposals are structured
+</pre></details><details><summary>examples/self-employed/memory/proposals.md</summary><pre># Proposals
+
+Every proposal starts with two sentences about what the client wants. After that come services, price and schedule, on two pages at most.
+
+**Why:** Long proposals didn&#x27;t get read, and clients came back with questions about things that were on page four.
+
+**When to apply:** for all new proposals, not for add-ons to existing ones.
+</pre></details></section><section><h3>Creative</h3><p>For someone who writes, designs or films and wants to keep their own voice.</p><details><summary>examples/creative/CLAUDE.md</summary><pre># How you work with me
+
+I&#x27;m Jonas. I write short stories and make small films.
+
+- The ideas come from me. Ask questions instead of replacing them.
+- Don&#x27;t rewrite my work unless I ask you to. Mark the spot and say what bothers you.
+- When I say something isn&#x27;t right yet, give me two clearly different directions.
+- Don&#x27;t praise me to be polite. Tell me where it gets boring.
+- Images, music and writing by other people: point out any rights that haven&#x27;t been cleared.
+
+# Where things are
+
+- Ideas/: unsorted, and it stays that way
+- Projects/: one folder per story or film
+- Finished/: don&#x27;t change anything here
+- memory/: what you should remember
+
+@memory/MEMORY.md
+</pre></details><details><summary>examples/creative/memory/MEMORY.md</summary><pre># Memory
+
+One line per memory, details in the file itself.
+
+- [My voice](voice.md): how to recognize my writing
+</pre></details><details><summary>examples/creative/memory/voice.md</summary><pre># My voice
+
+I write in the present tense, close to one character, with few adjectives. Dialogue often breaks off.
+
+**Why:** Smoothed-out versions sounded like someone else.
+
+**When to apply:** when checking my writing. Not for emails and grant applications.
+</pre></details></section><section><h3>Personal</h3><p>For the household, with appointments, contracts, kids and vacations.</p><details><summary>examples/personal/CLAUDE.md</summary><pre># How you work with us
+
+We&#x27;re Lea and Tom, and we have two kids. This is where we organize everyday life.
+
+- Keep your answers short. End with what needs to be done next.
+- Never cancel a contract yourself. You write the draft and name the deadline.
+- For health, legal matters and bigger money questions, say who we should ask.
+- Don&#x27;t send the kids&#x27; names, photos or school anywhere.
+
+# Where things are
+
+- Inbox/: photos of letters and notes
+- Contracts/: with price and cancellation deadline
+- Family/: appointments, school, vacations
+- Tasks.md: with a name next to each one
+- memory/: what you should remember
+
+@memory/MEMORY.md
+</pre></details><details><summary>examples/personal/memory/MEMORY.md</summary><pre># Memory
+
+One line per memory, details in the file itself.
+
+- [Vacations](vacations.md): what matters to us when we plan
+</pre></details><details><summary>examples/personal/memory/vacations.md</summary><pre># Vacations
+
+Five hours of travel at most, a place with a kitchen, and no changing places in between.
+
+**Why:** Touring around was exhausting with the kids.
+
+**When to apply:** for family vacations. Not when the two of us go away on our own.
+</pre></details></section><h2>More to read and watch</h2><div class="w"><p>Pick one or two things. Nobody can keep up with everything at once. As of December 2026.</p><h3>YouTube</h3><ul><li><a href="https://www.youtube.com/@BenAI92">Ben AI</a>: lots of hands-on videos about Claude.</li><li><a href="https://www.youtube.com/@mreflow">Matt Wolfe</a>: what was new in AI this week.</li><li><a href="https://www.youtube.com/@EricWTech">Eric Tech</a>: Claude Code and automations, once you've had a bit of practice.</li><li><a href="https://www.youtube.com/@3blue1brown">3Blue1Brown</a>: math in beautiful pictures, including how a language model works on the inside.</li></ul><h3>Newsletters and blogs</h3><p>You can read a lot of this without paying.</p><ul><li><a href="https://www.oneusefulthing.org/">One Useful Thing</a>: Ethan Mollick tries out what AI can do for work and learning. A good place to start.</li><li><a href="https://www.lennysnewsletter.com/">Lenny's Newsletter</a>: really meant for people who develop products. In the series “How I AI,” guests show how they work with AI.</li><li><a href="https://importai.substack.com/">Import AI</a>: new research, put into context every week. Its author, Jack Clark, is a co-founder of Anthropic, which you should know when you read it.</li><li><a href="https://garymarcus.substack.com/">Marcus on AI</a>: Gary Marcus thinks a lot about AI is overhyped. Good as a dissenting voice.</li><li><a href="https://magazine.sebastianraschka.com/">Ahead of AI</a>: Sebastian Raschka explains how language models are built. Fairly technical.</li></ul><h3>Books</h3><ul><li><strong>Ethan Mollick: Co-Intelligence.</strong> Living and working with AI.</li><li><strong>Emily M. Bender and Alex Hanna: The AI Con.</strong> A sharp critique of the hype around AI.</li><li><strong>Karen Hao: Empire of AI.</strong> An in-depth report on OpenAI and the power of the big AI companies.</li></ul></div></main>
+<footer><div class="b">Rafael Wiethop, Friesenstraße 7, 10965 Berlin, Germany, <a href="mailto:rafaelwiethop@icloud.com">rafaelwiethop@icloud.com</a>. An independent book, neither commissioned nor reviewed by Anthropic.
+<details id="privacy"><summary>Privacy</summary>
+<p>I, Rafael Wiethop, am responsible for this page. My address and email are above.</p>
+<p>I don't collect anything here myself: the page sets no cookies, counts no visits and loads nothing from other providers.</p>
+<p>The page is hosted on GitHub Pages, a service of GitHub, Inc. in the US. When you open it or download the package, GitHub processes technical data such as your IP address in order to deliver the page and protect the service. Data may be transferred to the US in the process. The legal basis is my legitimate interest in providing the page securely (Art. 6(1)(f) GDPR). How long GitHub stores the data is explained in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. I never get to see this data.</p>
+<p>If you send me an email, I only use your details to reply and delete them when I no longer need them.</p>
+<p>You have the right to access, rectification, erasure, restriction and data portability, and you can object to the processing. You can lodge a complaint with a data protection authority, in Berlin with the <a href="https://www.datenschutz-berlin.de/">Berlin Commissioner for Data Protection and Freedom of Information</a>.</p>
+<p>As of December 2026</p></details></div></footer></body></html>
